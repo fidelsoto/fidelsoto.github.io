@@ -1,4 +1,4 @@
-// Scroll direction triggers playback. The clock drives both directions.
+// Scroll triggers playback. A press toggles the destination from the last rendered frame.
 (() => {
   const chip = document.querySelector('.chip');
   const control = chip.closest('.processor');
@@ -96,10 +96,11 @@
     });
   }
 
-  const reverseSpeed = 2;
+  const reverseSpeed = 1.25;
   let frame = 0, started = 0, position = 0, from = 0;
   let previousY = Math.max(0, scrollY);
-  const playLabel = control.getAttribute('aria-label');
+  const closeLabel = control.getAttribute('aria-label');
+  const finishLights = [radiance, shock, rays, sheen, facets];
   let reversePending = false;
 
   function draw(time) {
@@ -112,16 +113,25 @@
     cancelAnimationFrame(frame);
     reversePending = false;
     chip.dataset.state = backwards ? 'reversing' : 'playing';
-    if (!backwards) draw(0);
+    control.setAttribute('aria-label', backwards ? closeLabel : control.dataset.openLabel);
+    // The plates are stationary during the shine. Fade it while opening
+    // instead of making the user wait for the entire light show to rewind.
+    if (backwards && position > lockTime) {
+      for (const el of finishLights) {
+        const opacity = getComputedStyle(el).opacity;
+        el.getAnimations().forEach(animation => animation.cancel());
+        if (Number(opacity) > 0) el.animate([{opacity}, {opacity:0}], 120);
+      }
+    }
     started = performance.now();
-    from = position;
+    from = Math.min(position, lockTime);
     frame = requestAnimationFrame(tick);
   }
 
   function tick(now) {
     const elapsed = Math.max(0, now - started);
     const backwards = chip.dataset.state === 'reversing';
-    draw(backwards ? Math.max(0, from - elapsed * reverseSpeed) : Math.min(duration, elapsed));
+    draw(backwards ? Math.max(0, from - elapsed * reverseSpeed) : Math.min(duration, from + elapsed));
     if (backwards ? position > 0 : position < duration) {
       frame = requestAnimationFrame(tick);
       return;
@@ -158,9 +168,10 @@
     frame = 0;
     previousY = Math.max(0, scrollY);
     reversePending = false;
+    finishLights.forEach(el => el.getAnimations().forEach(animation => animation.cancel()));
     draw(0);
     control.disabled = false;
-    control.setAttribute('aria-label', reduced.matches ? control.dataset.staticLabel : playLabel);
+    control.setAttribute('aria-label', reduced.matches ? control.dataset.staticLabel : closeLabel);
     chip.dataset.state = reduced.matches ? 'static' : 'ready';
   }
   control.addEventListener('click', event => {
@@ -173,7 +184,10 @@
     pulse.style.setProperty('--y', event.detail ? (event.clientY - rect.top) + 'px' : '50%');
     pulse.addEventListener('animationend', () => pulse.remove(), {once:true});
     control.append(pulse);
-    if (!reduced.matches) start(false);
+    if (!reduced.matches) {
+      const {state} = chip.dataset;
+      start(state === 'playing' || state === 'complete');
+    }
   });
   addEventListener('scroll', trigger, {passive:true});
   reduced.addEventListener('change', reset);
