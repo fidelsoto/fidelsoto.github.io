@@ -1,10 +1,12 @@
-// Draw the contacts first, then close each gap while keeping its pins attached.
+﻿// Scroll fires the sequence once. After launch, only the clock drives the chip.
 (() => {
   const chip = document.querySelector('.chip');
+  const replay = document.querySelector('#replay');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const board = [0, 1, 2].map(i => chip.querySelector('#board-' + i));
+  const find = id => chip.querySelector('#' + id);
+  const board = [0, 1, 2].map(i => find('board-' + i));
   const links = [0, 1].map(i => {
-    const group = chip.querySelector('#pins-' + i);
+    const group = find('pins-' + i);
     return {
       group,
       pins: [...group.children].map(pin => ({
@@ -15,64 +17,131 @@
     };
   });
   const traces = chip.querySelectorAll('.trace');
-  const power = chip.querySelector('#power');
-  const clamp = x => Math.max(0, Math.min(1, x));
-  const ease = (start, end, p) => {
-    const x = clamp((p - start) / (end - start));
-    return x * x * (3 - 2 * x);
-  };
-  const move = (el, y) => el.setAttribute('transform', 'translate(0 ' + y + ')');
-  let start = 0, range = 1, frame = 0, previous;
+  const power = find('power');
+  const aura = find('aura-layer');
+  const radiance = find('radiance');
+  const rays = find('rays');
+  const shock = find('shock');
+  const sheen = find('sheen');
+  const facets = find('facets');
+  const glints = [...facets.children];
+  const clamp = n => Math.max(0, Math.min(1, n));
+  function ease(start, end, t) {
+    const v = clamp((t - start) / (end - start));
+    return v * v * (3 - 2 * v);
+  }
+  const envelope = (a, b, c, t) => ease(a, b, t) * (1 - ease(b, c, t));
+  const transform = (el, value) => el.setAttribute('transform', value);
+  const move = (el, y) => transform(el, 'translate(0 ' + y + ')');
+  const alpha = (el, value) => el.setAttribute('opacity', clamp(value));
+  const lockTime = 1340;
+  const duration = lockTime + 1440;
 
-  function paint() {
-    frame = 0;
-    const p = reduced.matches ? 0 : clamp((scrollY - start) / range);
-    if (p === previous) return;
-    previous = p;
-    const lift = 13 * ease(0, 1, p);
-    const lower = 82 * ease(.15, .61, p);
-    const upper = 82 * ease(.5, .96, p);
+  // Pull each plate into its socket and settle after a small compression.
+  function dock(t) {
+    return 82 * ease(0, 420, t) + 4 * envelope(315, 420, 545, t);
+  }
+  function assemble(t) {
+    const lift = 54 * ease(0, lockTime, t) + 6 * envelope(0, 220, 520, t);
+    const lower = dock(t - 235);
+    const upper = dock(t - 795);
     const offsets = [-lift, lower - lift, lower + upper - lift];
     board.forEach((node, i) => move(node, offsets[i]));
-
     links.forEach(({group, pins}, i) => {
       move(group, offsets[i]);
       const gap = 93 + offsets[i] - offsets[i+1];
       pins.forEach(({guide, wire, pulse}, index) => {
-        const delay = i * .35 + (index % 5) * .015;
-        const reach = ease(delay, delay + .25, p);
-        guide.setAttribute('transform', 'scale(1 ' + gap / 93 + ')');
-        wire.setAttribute('transform', 'scale(1 ' + gap * reach / 93 + ')');
+        const time = t - i * 560 - (index % 5) * 27;
+        const reach = ease(0, 240, time);
+        transform(guide, 'scale(1 ' + gap / 93 + ')');
+        transform(wire, 'scale(1 ' + gap * reach / 93 + ')');
         move(pulse, -gap * reach);
-        pulse.setAttribute('opacity', Math.min(1, reach * 5) * (1 - .65 * ease(.8, 1, reach)));
+        alpha(pulse, ease(0, 50, time) - .72 * ease(235, 390, time)
+          + .65 * envelope(470, 570, 750, time));
       });
     });
-    const glow = ease(.66, 1, p);
-    power.setAttribute('opacity', glow);
-    traces.forEach(line => {
-      line.setAttribute('opacity', glow);
-      line.setAttribute('stroke-dashoffset', .16 - .98 * glow);
+    alpha(power, ease(970, lockTime, t));
+  }
+
+  // The finish is aligned to the locked geometry. Let the reflected light
+  // move across the edges, then leave the chip lit without an idle loop.
+  function light(t) {
+    const burst = envelope(-30, 115, 710, t);
+    const wave = 1 - Math.pow(1 - clamp(t / 800), 3);
+    const sweep = ease(100, 1140, t);
+    alpha(aura, .32 * envelope(-880, -680, -340, t) + .73 * ease(-240, 160, t) + .35 * burst);
+    alpha(radiance, .9 * ease(0, 120, t));
+    alpha(shock, envelope(0, 85, 670, t));
+    transform(shock, 'translate(330 305) scale(' + (.72 + .65 * wave) + ')');
+    alpha(rays, .9 * envelope(0, 120, 730, t));
+    const radius = .65 + .53 * wave;
+    transform(rays, 'translate(330 289) scale(' + radius + ' ' + .72 * radius + ')');
+    traces.forEach((line, i) => {
+      const phase = t - (i % 4) * 47;
+      const surge = ease(-180, 640, phase);
+      alpha(line, surge * .53 + envelope(-130, 180, 640, phase));
+      line.setAttribute('stroke-dashoffset', .16 - .98 * surge);
+    });
+    alpha(sheen, envelope(100, 595, 1140, t));
+    transform(sheen, 'translate(' + (-75 + 810 * sweep) + ' 290) skewX(-23)');
+    alpha(facets, ease(0, 200, t));
+    glints.forEach((star, i) => {
+      const phase = t - 145 * i;
+      const gleam = envelope(245, 510, 930, phase);
+      const size = .32 + .2 * (i % 2) + .8 * gleam;
+      const x = star.x.baseVal.value;
+      const y = star.y.baseVal.value;
+      transform(star, 'translate(' + x + ' ' + y + ') scale(' + size + ') translate(' + -x + ' ' + -y + ')');
+      alpha(star, .84 * gleam + .68 * ease(230, 880, phase));
     });
   }
 
-  function queue() {
-    if (!frame && !document.hidden) frame = requestAnimationFrame(paint);
+  let frame = 0;
+  let started = 0;
+  let locked = false;
+  function tick(now) {
+    const elapsed = Math.min(duration, Math.max(0, now - started));
+    if (!locked) {
+      assemble(elapsed);
+      locked = elapsed >= lockTime;
+    }
+    light(elapsed - lockTime);
+    if (elapsed < duration) {
+      frame = requestAnimationFrame(tick);
+      return;
+    }
+    frame = 0;
+    chip.dataset.state = 'complete';
+    replay.hidden = false;
+    replay.removeAttribute('aria-disabled');
   }
-  function measure() {
+  function play() {
+    if (frame || reduced.matches) return;
+    chip.dataset.state = 'playing';
+    replay.setAttribute('aria-disabled', 'true');
+    started = performance.now();
+    locked = false;
+    frame = requestAnimationFrame(tick);
+  }
+  function trigger() {
+    if (chip.dataset.state !== 'ready' || scrollY <= 0) return;
     const rect = chip.getBoundingClientRect();
-    const top = scrollY + rect.top;
-    // On short screens, wait until the chip is in view.
-    start = Math.max(0, top + rect.height * .86 - innerHeight);
-    range = Math.max(120, top + rect.height * .18 - start);
-    queue();
+    // Short screens may initially show only the text above the illustration.
+    if (rect.top + rect.height * .65 <= innerHeight && rect.bottom > 0) play();
   }
-  const resize = new ResizeObserver(measure);
-  resize.observe(chip);
-  resize.observe(document.querySelector('.hero'));
-  addEventListener('scroll', queue, {passive:true});
-  addEventListener('resize', measure);
-  addEventListener('pageshow', measure);
-  reduced.addEventListener('change', queue);
-  document.addEventListener('visibilitychange', queue);
-  measure();
+  function reset() {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    assemble(0);
+    light(-lockTime);
+    replay.hidden = true;
+    chip.dataset.state = reduced.matches ? 'static' : 'ready';
+    trigger();
+  }
+  replay.addEventListener('click', play);
+  addEventListener('scroll', trigger, {passive:true});
+  addEventListener('resize', trigger);
+  addEventListener('pageshow', trigger);
+  reduced.addEventListener('change', reset);
+  reset();
 })();
