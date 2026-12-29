@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interactive demos | Fidel Soto</title>
+<meta name="description" content="Try a shelf layout planner and simulate offline synchronization for an IoT device.">
+<link rel="alternate" hreflang="es" href="demos.html">
+<meta name="theme-color" content="#090e12">
+<link rel="icon" href="assets/fs.svg">
+<link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css?v=7">
+<script defer src="assets/demo.js?v=3"></script>
+</head>
+<body class="examples">
+<header class="bar wrap">
+<a href="en.html" aria-label="Fidel Soto’s profile"><img src="assets/fs.svg" width="46" height="34" alt=""></a>
+<div class="languages"><a lang="es" hreflang="es" href="demos.html" aria-label="Español">ES</a> <span aria-hidden="true">/</span> <a lang="en" hreflang="en" href="demos-en.html" aria-label="English" aria-current="page">EN</a></div>
+<a class="back" href="en.html"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>Back to profile</a>
+</header>
+<main class="wrap">
+<h1>Interactive demos<span>.</span></h1>
+<noscript><p>Enable JavaScript to try the demos. The profile and résumé download work without it.</p></noscript>
+<div id="demo" hidden>
+<div class="demo">
+<div><h2>How would you stock this shelf?</h2>
+<p>Adjust the shelf width. The algorithm compares layouts to meet as much demand as possible. Each product must be visible, with identical items grouped together.</p>
+<small>Sample demand is 5 coffees, 4 milk cartons and 3 cereal boxes. Each item takes up 10, 15 and 20 cm, respectively.</small></div>
+<div class="sim planning">
+<div class="status"><label for="width">Shelf width</label><output for="width" id="width-value">90 cm</output></div>
+<input type="range" id="width" min="45" max="170" step="5" value="90">
+<div class="shelf" aria-hidden="true"><div id="layout"></div></div>
+<div id="allocation"></div>
+<p id="coverage" role="status"></p>
+</div></div>
+<div class="demo" id="iot">
+<div><h2>What if the network goes down?</h2>
+<p>Disconnect the device and record a few readings. Reconnect to see the local queue drain as the server receives the readings.</p>
+<small>Browser simulation with sample data. No actual hardware or servers are connected.</small></div>
+<div class="sim">
+<div class="status"><strong id="state"></strong><button id="toggle"></button></div>
+<dl class="counts"><div><dt>Readings</dt><dd id="total">0</dd></div>
+<div><dt>Queued</dt><dd id="queue">0</dd></div>
+<div><dt>On server</dt><dd id="sent">0</dd></div></dl>
+<div class="actions"><button class="btn primary" id="read">Record reading</button><button id="reset">Reset</button></div>
+<p id="live" role="status" class="sr"></p>
+</div></div>
+</div>
+</main>
+<footer class="wrap block end"><a class="back" href="en.html"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>Back to profile</a><a class="btn primary" href="Fidel-Soto-Resume-EN.pdf" download><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Download résumé</a></footer>
+</body></html>

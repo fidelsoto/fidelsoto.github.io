@@ -5,18 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fidel Soto | Senior Software Engineer · Python, TypeScript &amp; C#</title>
 <meta name="description" content="Senior software engineer in Santo Domingo. Retail analytics, business applications and IoT systems with Python, TypeScript and C#.">
-<meta name="theme-color" content="#090e12">
 <link rel="alternate" hreflang="es" href="index.html">
+<meta name="theme-color" content="#090e12">
 <link rel="icon" href="assets/fs.svg">
 <link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=5">
-<script defer src="assets/demo.js?v=2"></script>
+<link rel="stylesheet" href="assets/style.css?v=7">
+<script>
+if (location.hash === '#demo' || location.hash === '#iot') location.replace('demos-en.html' + location.hash);
+</script>
 <script defer src="assets/assembly.js?v=6"></script>
 </head>
 <body id="top">
 <header class="bar wrap">
 <a href="#top" aria-label="Home"><img src="assets/fs.svg" width="46" height="34" alt=""></a>
-<nav><a href="#experience">Experience</a><a href="#demo" hidden>Demos</a><a href="#skills">Technical skills</a></nav>
+<nav><a href="#experience">Experience</a><a href="#skills">Technical skills</a></nav>
 <div class="languages"><a lang="es" hreflang="es" href="index.html" aria-label="Español">ES</a> <span aria-hidden="true">/</span> <a lang="en" hreflang="en" href="en.html" aria-label="English" aria-current="page">EN</a></div>
 <a href="#contact" class="btn small">Contact<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
 </header>
@@ -834,43 +836,21 @@
 </section>
 <section id="experience" class="wrap block">
 <h2><span aria-hidden="true">01</span> Experience</h2>
-<article><div class="period">May 2026 – Present</div><div><h3>Retail analytics platform</h3><p class="role">Full-stack development</p><ul><li>I connected sales and inventory imports and validation in FastAPI to demand forecasting and purchasing dashboards built with React, Next.js and TypeScript.</li><li>I implemented concurrency controls for PostgreSQL data imports and added regression tests for simultaneous uploads.</li><li>I developed OR-Tools algorithms to arrange products on shelves while respecting space limits and product grouping rules.</li></ul><a class="jump" href="#demo" hidden>Try the planogram <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></article>
+<article><div class="period">May 2026 – Present</div><div><h3>Retail analytics platform</h3><p class="role">Full-stack development</p><ul><li>I connected sales and inventory imports and validation in FastAPI to demand forecasting and purchasing dashboards built with React, Next.js and TypeScript.</li><li>I implemented concurrency controls for PostgreSQL data imports and added regression tests for simultaneous uploads.</li><li>I developed OR-Tools algorithms to arrange products on shelves while respecting space limits and product grouping rules.</li></ul></div></article>
 <article><div class="period">Jan 2025 – Present</div><div><h3>Overnight Studio</h3><p class="role">Founder &amp; technical director</p><ul><li>I define software architecture for client projects, develop C++ components and mentor engineers on performance optimization.</li></ul></div></article>
-<article><div class="period">Jun 2024 – Jul 2025</div><div><h3>B&amp;A Technologies</h3><p class="role">Senior Software Developer</p><ul><li>I designed and built a Python API with FastAPI. I chose CouchDB so IoT devices could keep working offline and sync their data when connectivity returned.</li><li>I wrote the embedded software, integrated the devices with the API and deployed the backend.</li></ul><a class="jump" href="#iot" hidden>Simulate a network outage <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></article>
+<article><div class="period">Jun 2024 – Jul 2025</div><div><h3>B&amp;A Technologies</h3><p class="role">Senior Software Developer</p><ul><li>I designed and built a Python API with FastAPI. I chose CouchDB so IoT devices could keep working offline and sync their data when connectivity returned.</li><li>I wrote the embedded software, integrated the devices with the API and deployed the backend.</li></ul></div></article>
 <article><div class="period">Jun 2019 – Nov 2023</div><div><h3>Metaconxept</h3><p class="role">Senior Software Developer</p><ul><li>I built and maintained C# and PHP business applications. I worked directly with clients to diagnose incidents and adapt the software to their workflows.</li></ul></div></article>
 <article><div class="period">Since 2012</div><div><h3>Independent developer</h3><p class="role">Software consultant</p><ul><li>I developed C# mobile apps, developer tools and real-time synchronization systems. I created GameCore, a modular framework for Unreal Engine.</li></ul></div></article>
 </section>
-<section id="demo" class="wrap block" hidden>
-<h2><span aria-hidden="true">02</span> Interactive demos</h2>
-<div class="demo">
-<div><h3>How would you stock this shelf?</h3>
-<p>Adjust the shelf width. The algorithm compares layouts to meet as much demand as possible. Each product must be visible, with identical items grouped together.</p>
-<small>Sample demand is 5 coffees, 4 milk cartons and 3 cereal boxes. Each item takes up 10, 15 and 20 cm, respectively.</small></div>
-<div class="sim planning">
-<div class="status"><label for="width">Shelf width</label><output for="width" id="width-value">90 cm</output></div>
-<input type="range" id="width" min="45" max="170" step="5" value="90">
-<div class="shelf" aria-hidden="true"><div id="layout"></div></div>
-<div id="allocation"></div>
-<p id="coverage" role="status"></p>
-</div></div>
-<div class="demo" id="iot">
-<div><h3>What if the network goes down?</h3>
-<p>Disconnect the device and record a few readings. Reconnect to see the local queue drain as the server receives the readings.</p>
-<small>Browser simulation with sample data. No actual hardware or servers are connected.</small></div>
-<div class="sim">
-<div class="status"><strong id="state"></strong><button id="toggle"></button></div>
-<dl class="counts"><div><dt>Readings</dt><dd id="total">0</dd></div>
-<div><dt>Queued</dt><dd id="queue">0</dd></div>
-<div><dt>On server</dt><dd id="sent">0</dd></div></dl>
-<div class="actions"><button class="btn primary" id="read">Record reading</button><button id="reset">Reset</button></div>
-<p id="live" role="status" class="sr"></p>
-</div></div></section>
 <section id="skills" class="wrap block">
-<h2><span aria-hidden="true">03</span> Technical skills</h2><dl class="stack"><div><dt>Backend</dt><dd>Python, FastAPI, SQLAlchemy, C#, PHP, C++</dd></div><div><dt>Frontend</dt><dd>TypeScript, React, Next.js, JavaScript</dd></div><div><dt>Data and optimization</dt><dd>PostgreSQL, SQL Server, CouchDB, MySQL, OR-Tools</dd></div><div><dt>Infrastructure and quality</dt><dd>Docker, AWS, CI/CD, GitHub Actions, pytest, Playwright</dd></div></dl></section>
+<h2><span aria-hidden="true">02</span> Technical skills</h2><dl class="stack"><div><dt>Backend</dt><dd>Python, FastAPI, SQLAlchemy, C#, PHP, C++</dd></div><div><dt>Frontend</dt><dd>TypeScript, React, Next.js, JavaScript</dd></div><div><dt>Data and optimization</dt><dd>PostgreSQL, SQL Server, CouchDB, MySQL, OR-Tools</dd></div><div><dt>Infrastructure and quality</dt><dd>Docker, AWS, CI/CD, GitHub Actions, pytest, Playwright</dd></div></dl></section>
 <section class="wrap block">
-<h2><span aria-hidden="true">04</span> Education and languages</h2>
+<h2><span aria-hidden="true">03</span> Education and languages</h2>
 <div class="education"><h3>Utah State University</h3><p>Computer Science · Mathematics minor · 2005–2010</p><p>Bilingual in Spanish and English</p>
 <a href="https://www.wipo.int/edocs/mdocs/mdocs/es/wipo_ip_gua_24/wipo_ip_gua_24_1.pdf#page=3">Panelist on copyright and creative industries at an event organized by Guatemala’s Ministry of Economy and WIPO (2024). <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></section>
+<div class="wrap more">
+<a class="demo-link" href="demos-en.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5 15.5 12 10 15.5Z" stroke-linejoin="round"/></svg>View interactive demos<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+</div>
 </main>
 <footer id="contact" class="wrap block">
 <h2>Contact</h2><div class="end"><a href="mailto:fidelsoto@gmail.com">fidelsoto@gmail.com</a><div class="actions"><a class="btn" href="https://www.linkedin.com/in/fidelsoto/"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M3 2h18a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1M5 9v10h3V9zm1.5-4.9a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4M10 9v10h3v-5.2c0-3 3.2-3.1 3.2 0V19h3v-5.8c0-4.6-3.6-5.5-6.2-3V9z"/></svg>LinkedIn</a><a class="btn primary" href="Fidel-Soto-Resume-EN.pdf" download><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Download résumé</a><a class="btn" href="#top" aria-label="Back to top"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V3m-7 7 7-7 7 7"/></svg></a></div></div>

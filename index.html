@@ -5,18 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fidel Soto | Senior Software Engineer · Python, TypeScript &amp; C#</title>
 <meta name="description" content="Desarrollador sénior en Santo Domingo. Analítica para tiendas, aplicaciones empresariales y sistemas IoT con Python, TypeScript y C#.">
-<meta name="theme-color" content="#090e12">
 <link rel="alternate" hreflang="en" href="en.html">
+<meta name="theme-color" content="#090e12">
 <link rel="icon" href="assets/fs.svg">
 <link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=5">
-<script defer src="assets/demo.js?v=2"></script>
+<link rel="stylesheet" href="assets/style.css?v=7">
+<script>
+if (location.hash === '#demo' || location.hash === '#iot') location.replace('demos.html' + location.hash);
+</script>
 <script defer src="assets/assembly.js?v=6"></script>
 </head>
 <body id="top">
 <header class="bar wrap">
 <a href="#top" aria-label="Inicio"><img src="assets/fs.svg" width="46" height="34" alt=""></a>
-<nav><a href="#experience">Experiencia</a><a href="#demo" hidden>Demos</a><a href="#skills">Tecnologías</a></nav>
+<nav><a href="#experience">Experiencia</a><a href="#skills">Tecnologías</a></nav>
 <div class="languages"><a lang="es" hreflang="es" href="index.html" aria-label="Español" aria-current="page">ES</a> <span aria-hidden="true">/</span> <a lang="en" hreflang="en" href="en.html" aria-label="English">EN</a></div>
 <a href="#contact" class="btn small">Contacto<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
 </header>
@@ -834,43 +836,21 @@
 </section>
 <section id="experience" class="wrap block">
 <h2><span aria-hidden="true">01</span> Experiencia</h2>
-<article><div class="period">May 2026 – Actualidad</div><div><h3>Plataforma de analítica para tiendas</h3><p class="role">Desarrollo full stack</p><ul><li>Conecté la carga y validación de ventas e inventario en FastAPI con paneles de pronóstico de demanda y compras en React, Next.js y TypeScript.</li><li>Implementé controles de concurrencia en PostgreSQL y pruebas de regresión para importaciones simultáneas.</li><li>Desarrollé algoritmos con OR-Tools para generar planogramas que respetan el espacio de cada góndola y mantienen juntas las unidades de un mismo producto.</li></ul><a class="jump" href="#demo" hidden>Probar el planograma <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></article>
+<article><div class="period">May 2026 – Actualidad</div><div><h3>Plataforma de analítica para tiendas</h3><p class="role">Desarrollo full stack</p><ul><li>Conecté la carga y validación de ventas e inventario en FastAPI con paneles de pronóstico de demanda y compras en React, Next.js y TypeScript.</li><li>Implementé controles de concurrencia en PostgreSQL y pruebas de regresión para importaciones simultáneas.</li><li>Desarrollé algoritmos con OR-Tools para generar planogramas que respetan el espacio de cada góndola y mantienen juntas las unidades de un mismo producto.</li></ul></div></article>
 <article><div class="period">Ene 2025 – Actualidad</div><div><h3>Overnight Studio</h3><p class="role">Fundador y director técnico</p><ul><li>Defino la arquitectura de proyectos para clientes del estudio, desarrollo componentes en C++ y asesoro al equipo en la optimización del rendimiento.</li></ul></div></article>
-<article><div class="period">Jun 2024 – Jul 2025</div><div><h3>B&amp;A Technologies</h3><p class="role">Senior Software Developer</p><ul><li>Diseñé e implementé una API con Python y FastAPI. Elegí CouchDB para que los dispositivos IoT pudieran trabajar sin conexión y sincronizar sus datos al recuperar la red.</li><li>Programé el software embebido de los dispositivos, lo integré con la API y me encargué del despliegue del backend.</li></ul><a class="jump" href="#iot" hidden>Simular un corte de red <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></article>
+<article><div class="period">Jun 2024 – Jul 2025</div><div><h3>B&amp;A Technologies</h3><p class="role">Senior Software Developer</p><ul><li>Diseñé e implementé una API con Python y FastAPI. Elegí CouchDB para que los dispositivos IoT pudieran trabajar sin conexión y sincronizar sus datos al recuperar la red.</li><li>Programé el software embebido de los dispositivos, lo integré con la API y me encargué del despliegue del backend.</li></ul></div></article>
 <article><div class="period">Jun 2019 – Nov 2023</div><div><h3>Metaconxept</h3><p class="role">Senior Software Developer</p><ul><li>Desarrollé y mantuve aplicaciones empresariales en C# y PHP. Trabajé directamente con los clientes para diagnosticar incidencias y adaptar el software a sus procesos.</li></ul></div></article>
 <article><div class="period">Desde 2012</div><div><h3>Desarrollo independiente</h3><p class="role">Consultor de software</p><ul><li>Desarrollé aplicaciones móviles en C#, herramientas para programadores y sistemas de sincronización en tiempo real. Creé GameCore, un framework modular para Unreal Engine.</li></ul></div></article>
 </section>
-<section id="demo" class="wrap block" hidden>
-<h2><span aria-hidden="true">02</span> Demos interactivas</h2>
-<div class="demo">
-<div><h3>¿Cómo distribuirías una góndola?</h3>
-<p>Ajusta el ancho del estante. El algoritmo prueba distintas combinaciones para cubrir la mayor demanda posible. Debe exhibir los tres productos y mantener juntas las unidades de cada uno.</p>
-<small>Ejemplo con demanda ficticia de 5 cafés, 4 leches y 3 cereales. Cada unidad ocupa 10, 15 y 20 cm, respectivamente.</small></div>
-<div class="sim planning">
-<div class="status"><label for="width">Ancho del estante</label><output for="width" id="width-value">90 cm</output></div>
-<input type="range" id="width" min="45" max="170" step="5" value="90">
-<div class="shelf" aria-hidden="true"><div id="layout"></div></div>
-<div id="allocation"></div>
-<p id="coverage" role="status"></p>
-</div></div>
-<div class="demo" id="iot">
-<div><h3>¿Qué pasa si se cae la red?</h3>
-<p>Desconecta el dispositivo y registra varias lecturas. Al reconectar, verás cómo la cola local se vacía y los datos llegan al servidor.</p>
-<small>Simulación en tu navegador con datos ficticios. No se conecta a equipos ni a servidores reales.</small></div>
-<div class="sim">
-<div class="status"><strong id="state"></strong><button id="toggle"></button></div>
-<dl class="counts"><div><dt>Lecturas</dt><dd id="total">0</dd></div>
-<div><dt>En cola</dt><dd id="queue">0</dd></div>
-<div><dt>En servidor</dt><dd id="sent">0</dd></div></dl>
-<div class="actions"><button class="btn primary" id="read">Registrar lectura</button><button id="reset">Reiniciar</button></div>
-<p id="live" role="status" class="sr"></p>
-</div></div></section>
 <section id="skills" class="wrap block">
-<h2><span aria-hidden="true">03</span> Tecnologías</h2><dl class="stack"><div><dt>Backend</dt><dd>Python, FastAPI, SQLAlchemy, C#, PHP, C++</dd></div><div><dt>Frontend</dt><dd>TypeScript, React, Next.js, JavaScript</dd></div><div><dt>Datos y optimización</dt><dd>PostgreSQL, SQL Server, CouchDB, MySQL, OR-Tools</dd></div><div><dt>Infraestructura y calidad</dt><dd>Docker, AWS, CI/CD, GitHub Actions, pytest, Playwright</dd></div></dl></section>
+<h2><span aria-hidden="true">02</span> Tecnologías</h2><dl class="stack"><div><dt>Backend</dt><dd>Python, FastAPI, SQLAlchemy, C#, PHP, C++</dd></div><div><dt>Frontend</dt><dd>TypeScript, React, Next.js, JavaScript</dd></div><div><dt>Datos y optimización</dt><dd>PostgreSQL, SQL Server, CouchDB, MySQL, OR-Tools</dd></div><div><dt>Infraestructura y calidad</dt><dd>Docker, AWS, CI/CD, GitHub Actions, pytest, Playwright</dd></div></dl></section>
 <section class="wrap block">
-<h2><span aria-hidden="true">04</span> Formación e idiomas</h2>
+<h2><span aria-hidden="true">03</span> Formación e idiomas</h2>
 <div class="education"><h3>Utah State University</h3><p>Ciencias de la Computación · Especialidad secundaria en Matemáticas · 2005–2010</p><p>Español e inglés · Competencia bilingüe</p>
 <a href="https://www.wipo.int/edocs/mdocs/mdocs/es/wipo_ip_gua_24/wipo_ip_gua_24_1.pdf#page=3">Panelista sobre derechos de autor e industrias creativas en un encuentro del Ministerio de Economía de Guatemala y la OMPI (2024). <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></section>
+<div class="wrap more">
+<a class="demo-link" href="demos.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5 15.5 12 10 15.5Z" stroke-linejoin="round"/></svg>Ver demos interactivas<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+</div>
 </main>
 <footer id="contact" class="wrap block">
 <h2>Contacto</h2><div class="end"><a href="mailto:fidelsoto@gmail.com">fidelsoto@gmail.com</a><div class="actions"><a class="btn" href="https://www.linkedin.com/in/fidelsoto/"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M3 2h18a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1M5 9v10h3V9zm1.5-4.9a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4M10 9v10h3v-5.2c0-3 3.2-3.1 3.2 0V19h3v-5.8c0-4.6-3.6-5.5-6.2-3V9z"/></svg>LinkedIn</a><a class="btn primary" href="Fidel-Soto-CV-ES.pdf" download><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Descargar CV</a><a class="btn" href="#top" aria-label="Volver al inicio"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V3m-7 7 7-7 7 7"/></svg></a></div></div>

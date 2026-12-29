@@ -49,9 +49,17 @@ h1 span,.job{color:var(--mint)}
  @keyframes chip-fade{to{opacity:0}}
 }
 .chip{width:100%;height:auto;overflow:visible;pointer-events:none}
-.jump{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:15px;color:var(--mint);font-weight:700;margin-top:6px}
-.jump svg{width:16px;transform:rotate(90deg)}
-.jump:hover{text-decoration:underline;text-underline-offset:4px}
+.more{border-top:1px solid var(--line);padding:14px 0}
+.demo-link,.back{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:15px;color:var(--soft);font-weight:700}
+.demo-link svg,.back svg{color:var(--mint)}
+.demo-link svg:last-child{width:16px;transform:rotate(45deg)}
+.back svg{width:17px;transform:rotate(-135deg)}
+.examples main{padding-block:clamp(35px,5vw,64px)}
+.examples h1{font-size:clamp(28px,8.2vw,58px);letter-spacing:-.05em;word-spacing:0;margin:0 0 clamp(32px,4vw,54px)}
+.examples .demo h2{font-size:clamp(21px,2.2vw,26px);margin:0;letter-spacing:-.03em}
+.examples footer.end{display:flex;flex-direction:row;align-items:center;flex-wrap:wrap;gap:12px;padding-block:26px}
+.examples .end .back{font-size:15px;letter-spacing:0}
+.examples .end .btn{font-size:14px;letter-spacing:0}
 .block{border-top:1px solid var(--line);padding:52px 0 66px}
 h2{font-size:clamp(30px,3vw,40px);line-height:1.3;letter-spacing:-.045em;gap:19px;font-weight:750;margin-bottom:40px}
 h2 span{font:15px var(--mono);letter-spacing:0;color:var(--mint)}
@@ -136,7 +144,7 @@ footer h2{margin-bottom:20px;color:var(--soft);font-size:20px;letter-spacing:0}
 @media print{
  :root{color-scheme:light;--bg:white;--white:black;--soft:#222;--mint:#0b614f;--line:#555}
  @page{margin:14mm}
- .bar,.processor,.actions,#demo,.jump,.focus,h2 span,.location svg,.education a svg{display:none}
+ .bar,.processor,.actions,.more,.focus,h2 span,.location svg,.education a svg{display:none}
  .wrap{width:100%}.hero,article,.stack div,.end{display:block}
  .hero,.block{padding:8pt 0}.intro,.location,.period,.education a{color:#222}
  h1{font-size:27pt;margin:4pt 0}h2{font-size:14pt;margin:0 0 6pt}h3,.job,.end>a{font-size:12pt}

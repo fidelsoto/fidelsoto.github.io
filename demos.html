@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es-DO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demos interactivas | Fidel Soto</title>
+<meta name="description" content="Prueba cómo distribuir productos en una góndola y cómo sincronizar lecturas de un dispositivo IoT sin conexión.">
+<link rel="alternate" hreflang="en" href="demos-en.html">
+<meta name="theme-color" content="#090e12">
+<link rel="icon" href="assets/fs.svg">
+<link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css?v=7">
+<script defer src="assets/demo.js?v=3"></script>
+</head>
+<body class="examples">
+<header class="bar wrap">
+<a href="index.html" aria-label="Perfil de Fidel Soto"><img src="assets/fs.svg" width="46" height="34" alt=""></a>
+<div class="languages"><a lang="es" hreflang="es" href="demos.html" aria-label="Español" aria-current="page">ES</a> <span aria-hidden="true">/</span> <a lang="en" hreflang="en" href="demos-en.html" aria-label="English">EN</a></div>
+<a class="back" href="index.html"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>Volver al perfil</a>
+</header>
+<main class="wrap">
+<h1>Demos interactivas<span>.</span></h1>
+<noscript><p>Activa JavaScript para probar las demos. Puedes consultar el perfil y descargar el CV sin activarlo.</p></noscript>
+<div id="demo" hidden>
+<div class="demo">
+<div><h2>¿Cómo distribuirías una góndola?</h2>
+<p>Ajusta el ancho del estante. El algoritmo prueba distintas combinaciones para cubrir la mayor demanda posible. Debe exhibir los tres productos y mantener juntas las unidades de cada uno.</p>
+<small>Ejemplo con demanda ficticia de 5 cafés, 4 leches y 3 cereales. Cada unidad ocupa 10, 15 y 20 cm, respectivamente.</small></div>
+<div class="sim planning">
+<div class="status"><label for="width">Ancho del estante</label><output for="width" id="width-value">90 cm</output></div>
+<input type="range" id="width" min="45" max="170" step="5" value="90">
+<div class="shelf" aria-hidden="true"><div id="layout"></div></div>
+<div id="allocation"></div>
+<p id="coverage" role="status"></p>
+</div></div>
+<div class="demo" id="iot">
+<div><h2>¿Qué pasa si se cae la red?</h2>
+<p>Desconecta el dispositivo y registra varias lecturas. Al reconectar, verás cómo la cola local se vacía y los datos llegan al servidor.</p>
+<small>Simulación en tu navegador con datos ficticios. No se conecta a equipos ni a servidores reales.</small></div>
+<div class="sim">
+<div class="status"><strong id="state"></strong><button id="toggle"></button></div>
+<dl class="counts"><div><dt>Lecturas</dt><dd id="total">0</dd></div>
+<div><dt>En cola</dt><dd id="queue">0</dd></div>
+<div><dt>En servidor</dt><dd id="sent">0</dd></div></dl>
+<div class="actions"><button class="btn primary" id="read">Registrar lectura</button><button id="reset">Reiniciar</button></div>
+<p id="live" role="status" class="sr"></p>
+</div></div>
+</div>
+</main>
+<footer class="wrap block end"><a class="back" href="index.html"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>Volver al perfil</a><a class="btn primary" href="Fidel-Soto-CV-ES.pdf" download><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Descargar CV</a></footer>
+</body></html>

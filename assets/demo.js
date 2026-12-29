@@ -1,4 +1,4 @@
-﻿(() => {
+(() => {
   const get = id => document.getElementById(id);
   const es = document.documentElement.lang.startsWith('es');
   const text = (a, b) => es ? a : b;
@@ -93,5 +93,4 @@
   shelf.addEventListener('input',plan);
   plan();
   get('demo').hidden = false;
-  document.querySelectorAll('a[href="#demo"], a[href="#iot"]').forEach(a => a.hidden = false);
 })();
