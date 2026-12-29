@@ -24,6 +24,94 @@ nav a,.languages a{display:grid;align-items:center;min-height:44px}
 .btn:hover{border-color:var(--mint);background:#102820}
 .primary{background:var(--mint);border-color:var(--mint);color:#061b16}
 .primary:hover{color:#061b16;background:#94ffda}
+.action-link{
+ --halo:66 247 188;
+ position:relative;isolation:isolate;overflow:hidden;touch-action:manipulation;
+ -webkit-tap-highlight-color:transparent;
+}
+.action-link.network{--halo:65 172 255}
+.action-link.network:is(:hover,:focus-visible){color:white;background:#092b48;border-color:#5db9ff}
+.action-link:active{filter:brightness(1.15);box-shadow:0 0 18px rgb(var(--halo)/.36)}
+.action-link>svg,.network-icon{flex:none;overflow:visible}
+.action-link .tick{stroke-width:2.7;stroke-dasharray:1;stroke-dashoffset:1;opacity:0}
+.network-icon{display:grid;color:inherit}
+.network-icon svg{grid-area:1/1;overflow:visible}
+.network-icon svg+svg{opacity:0;stroke-width:2.5}
+@media(prefers-reduced-motion:no-preference){
+ .action-link:active{transform:scale(.966)}
+ .action-link.firing{animation:press-light 1.12s ease-out}
+ .action-link.firing::before,.action-link.firing::after{
+  content:"";position:absolute;z-index:-1;pointer-events:none;
+ }
+ .action-link.firing::before{
+  left:var(--hit-x);top:var(--hit-y);width:220%;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle,#fff9 0 14%,#e0fff58c 53%,#fff9 67%,transparent 71%);
+  animation:contact-light .58s ease-out both;
+ }
+ .action-link.firing::after{
+  inset:-30% 0;width:48%;
+  background:linear-gradient(90deg,transparent,#fff4 30%,#ffffffe0 48%,#fff3 55%,transparent);
+  animation:button-sheen .63s .12s ease-in-out both;
+ }
+ .network.firing{animation:press-light 1.12s ease-out,network-blue 1.12s ease-out}
+ .network.firing::before{background:radial-gradient(circle,#62bdff60,#47b5fd55 62%,#b2edff99 68%,transparent 71%)}
+ .network.firing::after{opacity:.32}
+ .firing .drop{animation:download-arrow 1.06s ease-in-out}
+ .firing .tray{animation:download-tray 1.06s ease-out}
+ .firing .tick{animation:download-tick 1.06s ease-out}
+ .network.firing svg:first-child{animation:network-logo 1s ease-in-out}
+ .network.firing svg+svg{animation:outbound 1s ease-in-out}
+}
+@keyframes press-light{
+ 0%{transform:scale(.966);box-shadow:0 0 0 1px rgb(var(--halo)/.78),0 0 12px rgb(var(--halo)/.28)}
+ 17%{transform:scale(1.025);box-shadow:0 0 0 3px rgb(var(--halo)/.22),0 0 25px rgb(var(--halo)/.48)}
+ 37%{transform:scale(1);box-shadow:0 0 0 7px rgb(var(--halo)/0),0 0 20px rgb(var(--halo)/.28)}
+ 100%{transform:scale(1);box-shadow:0 0 0 9px transparent,0 0 0 transparent}
+}
+@keyframes contact-light{
+ from{transform:translate(-50%,-50%) scale(.06);opacity:1}
+ to{transform:translate(-50%,-50%) scale(1.1);opacity:0}
+}
+@keyframes button-sheen{
+ from{transform:translateX(-150%) skewX(-23deg)}
+ to{transform:translateX(270%) skewX(-23deg)}
+}
+@keyframes download-arrow{
+ 0%,100%{transform:translateY(0);opacity:1}
+ 10%{transform:translateY(-4px)}
+ 22%{transform:translateY(4px);opacity:1}
+ 27%,78%{transform:translateY(5px);opacity:0}
+ 79%{transform:translateY(-8px);opacity:0}
+}
+@keyframes download-tray{
+ 0%,18%,100%{transform:translateY(0);opacity:1}
+ 26%{transform:translateY(2px);opacity:1}
+ 33%,79%{transform:translateY(4px);opacity:0}
+}
+@keyframes download-tick{
+ 0%,24%{stroke-dashoffset:1;opacity:0}
+ 30%{opacity:1}
+ 50%,73%{stroke-dashoffset:0;opacity:1}
+ 83%,100%{stroke-dashoffset:0;opacity:0}
+}
+@keyframes network-blue{
+ 0%,62%{background-color:#095da8;border-color:#87d8ff;color:white}
+}
+@keyframes network-logo{
+ 0%,100%{transform:none;opacity:1}
+ 10%{transform:scale(1.15) rotate(-7deg);filter:drop-shadow(0 0 4px #9cdcff)}
+ 23%,65%{transform:scale(.45);opacity:0}
+ 86%{transform:scale(1.1);opacity:1}
+}
+@keyframes outbound{
+ 0%,14%{opacity:0;transform:translate(-8px,8px)}
+ 30%,49%{opacity:1;transform:translate(0,0);filter:drop-shadow(0 0 4px #ade3ff)}
+ 66%,100%{opacity:0;transform:translate(9px,-18px)}
+}
+@media(prefers-reduced-motion:reduce){
+ .action-link.firing{animation:action-highlight .45s ease-out}
+ @keyframes action-highlight{from{box-shadow:0 0 0 2px rgb(var(--halo)),0 0 18px rgb(var(--halo)/.45)}}
+}
 .small{font-size:14px;min-height:42px;padding:0 17px}
 .small svg{width:17px}
 .hero{display:grid;grid-template-columns:54% 46%;align-items:center;padding:clamp(58px,6.2vw,93px) 0 clamp(64px,7vw,100px);position:relative;isolation:isolate}
