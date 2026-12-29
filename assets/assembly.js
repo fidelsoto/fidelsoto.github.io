@@ -1,7 +1,7 @@
-﻿// Scroll fires the sequence once. After launch, only the clock drives the chip.
+// Scroll direction triggers playback. The clock drives both directions.
 (() => {
   const chip = document.querySelector('.chip');
-  const replay = document.querySelector('#replay');
+  const control = chip.closest('.processor');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const find = id => chip.querySelector('#' + id);
   const board = [0, 1, 2].map(i => find('board-' + i));
@@ -96,52 +96,78 @@
     });
   }
 
-  let frame = 0;
-  let started = 0;
-  let locked = false;
+  const reverseSpeed = 2;
+  let frame = 0, started = 0, position = 0, from = 0;
+  let previousY = Math.max(0, scrollY);
+  let completedOnce = false;
+  let reversePending = false;
+
+  function draw(time) {
+    if (time < lockTime || position < lockTime) assemble(Math.min(time, lockTime));
+    light(time - lockTime);
+    position = time;
+  }
+
+  function start(backwards) {
+    cancelAnimationFrame(frame);
+    reversePending = false;
+    chip.dataset.state = backwards ? 'reversing' : 'playing';
+    control.disabled = backwards || !completedOnce;
+    started = performance.now();
+    from = position;
+    frame = requestAnimationFrame(tick);
+  }
+
   function tick(now) {
-    const elapsed = Math.min(duration, Math.max(0, now - started));
-    if (!locked) {
-      assemble(elapsed);
-      locked = elapsed >= lockTime;
-    }
-    light(elapsed - lockTime);
-    if (elapsed < duration) {
+    const elapsed = Math.max(0, now - started);
+    const backwards = chip.dataset.state === 'reversing';
+    draw(backwards ? Math.max(0, from - elapsed * reverseSpeed) : Math.min(duration, elapsed));
+    if (backwards ? position > 0 : position < duration) {
       frame = requestAnimationFrame(tick);
       return;
     }
     frame = 0;
+    if (backwards) {
+      chip.dataset.state = 'ready';
+      return;
+    }
+    completedOnce = true;
     chip.dataset.state = 'complete';
-    replay.hidden = false;
-    replay.removeAttribute('aria-disabled');
+    control.disabled = false;
+    if (reversePending) start(true);
   }
-  function play() {
-    if (frame || reduced.matches) return;
-    chip.dataset.state = 'playing';
-    replay.setAttribute('aria-disabled', 'true');
-    started = performance.now();
-    locked = false;
-    frame = requestAnimationFrame(tick);
-  }
+
   function trigger() {
-    if (chip.dataset.state !== 'ready' || scrollY <= 0) return;
+    const y = Math.max(0, scrollY);
+    const delta = y - previousY;
+    previousY = y;
+    if (!delta || reduced.matches || chip.dataset.state === 'reversing') return;
     const rect = chip.getBoundingClientRect();
-    // Short screens may initially show only the text above the illustration.
-    if (rect.top + rect.height * .65 <= innerHeight && rect.bottom > 0) play();
+    if (delta > 0) {
+      reversePending = false;
+      if (chip.dataset.state === 'ready' && rect.top + rect.height * .65 <= innerHeight && rect.bottom > 0) {
+        start(false);
+      }
+    } else if (rect.bottom > 0) {
+      // Finish the shine before honoring an upward scroll during assembly.
+      if (chip.dataset.state === 'playing') reversePending = true;
+      if (chip.dataset.state === 'complete') start(true);
+    }
   }
+
   function reset() {
     cancelAnimationFrame(frame);
     frame = 0;
-    assemble(0);
-    light(-lockTime);
-    replay.hidden = true;
+    previousY = Math.max(0, scrollY);
+    reversePending = false;
+    draw(0);
+    control.disabled = true;
     chip.dataset.state = reduced.matches ? 'static' : 'ready';
-    trigger();
   }
-  replay.addEventListener('click', play);
+  control.addEventListener('click', () => {
+    if (completedOnce && !control.disabled) start(true);
+  });
   addEventListener('scroll', trigger, {passive:true});
-  addEventListener('resize', trigger);
-  addEventListener('pageshow', trigger);
   reduced.addEventListener('change', reset);
   reset();
 })();
