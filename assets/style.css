@@ -38,8 +38,16 @@ h1 span,.job{color:var(--mint)}
 .focus{font:15px/1.6 var(--mono);color:#dae5e9;margin-top:19px}
 .focus span{color:var(--mint);margin-inline:3px}
 .hero .actions{margin-top:29px}
-.processor{position:absolute;right:-6%;width:57%;appearance:none;overflow:visible}
+.processor{position:absolute;right:-6%;width:57%;appearance:none;overflow:visible;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .processor:disabled{cursor:default;opacity:1}
+.processor:enabled:active .chip{filter:brightness(1.18)}
+.chip-pulse{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.chip-pulse::before{content:"";position:absolute;left:var(--x);top:var(--y);width:42%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#fff 0%,#acffea 3%,#4affcd88 12%,#19ebcf25 47%,transparent 70%);animation:chip-pulse .46s ease-out forwards}
+@keyframes chip-pulse{from{transform:translate(-50%,-50%) scale(.42)}to{transform:translate(-50%,-50%) scale(1.45);opacity:0}}
+@media(prefers-reduced-motion:reduce){
+ .chip-pulse::before{animation:chip-fade .35s ease-out forwards}
+ @keyframes chip-fade{to{opacity:0}}
+}
 .chip{width:100%;height:auto;overflow:visible;pointer-events:none}
 .jump{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:15px;color:var(--mint);font-weight:700;margin-top:6px}
 .jump svg{width:16px;transform:rotate(90deg)}

@@ -99,7 +99,7 @@
   const reverseSpeed = 2;
   let frame = 0, started = 0, position = 0, from = 0;
   let previousY = Math.max(0, scrollY);
-  let completedOnce = false;
+  const playLabel = control.getAttribute('aria-label');
   let reversePending = false;
 
   function draw(time) {
@@ -112,7 +112,7 @@
     cancelAnimationFrame(frame);
     reversePending = false;
     chip.dataset.state = backwards ? 'reversing' : 'playing';
-    control.disabled = backwards || !completedOnce;
+    if (!backwards) draw(0);
     started = performance.now();
     from = position;
     frame = requestAnimationFrame(tick);
@@ -131,9 +131,7 @@
       chip.dataset.state = 'ready';
       return;
     }
-    completedOnce = true;
     chip.dataset.state = 'complete';
-    control.disabled = false;
     if (reversePending) start(true);
   }
 
@@ -161,11 +159,21 @@
     previousY = Math.max(0, scrollY);
     reversePending = false;
     draw(0);
-    control.disabled = true;
+    control.disabled = false;
+    control.setAttribute('aria-label', reduced.matches ? control.dataset.staticLabel : playLabel);
     chip.dataset.state = reduced.matches ? 'static' : 'ready';
   }
-  control.addEventListener('click', () => {
-    if (completedOnce && !control.disabled) start(true);
+  control.addEventListener('click', event => {
+    // Each press gets its own light, even if the previous pulse is still fading.
+    const rect = control.getBoundingClientRect();
+    const pulse = document.createElement('span');
+    pulse.className = 'chip-pulse';
+    pulse.setAttribute('aria-hidden', 'true');
+    pulse.style.setProperty('--x', event.detail ? (event.clientX - rect.left) + 'px' : '50%');
+    pulse.style.setProperty('--y', event.detail ? (event.clientY - rect.top) + 'px' : '50%');
+    pulse.addEventListener('animationend', () => pulse.remove(), {once:true});
+    control.append(pulse);
+    if (!reduced.matches) start(false);
   });
   addEventListener('scroll', trigger, {passive:true});
   reduced.addEventListener('change', reset);
