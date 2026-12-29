@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fidel Soto | Senior Software Engineer · Python &amp; C#</title>
+<meta name="description" content="Senior software engineer in Santo Domingo. Python and C# backend development, offline-first IoT systems and technical leadership.">
+<meta name="theme-color" content="#090e12">
+<link rel="alternate" hreflang="es" href="index.html">
+<link rel="icon" href="assets/fs.svg">
+<link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/demo.js"></script>
+</head>
+<body id="top">
+<header class="bar wrap">
+<a href="#top" aria-label="Home"><img src="assets/fs.svg" width="46" height="34" alt=""></a>
+<nav><a href="#experience">Experience</a><a href="#demo" hidden>IoT demo</a><a href="#skills">Technical skills</a></nav>
+<div class="languages"><a lang="es" hreflang="es" href="index.html" aria-label="Español">ES</a> <span aria-hidden="true">/</span> <a lang="en" hreflang="en" href="en.html" aria-label="English" aria-current="page">EN</a></div>
+<a href="#contact" class="btn small">Contact<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+</header>
+<main>
+<section class="hero wrap" aria-labelledby="name">
+<div class="lead">
+<p class="location"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></svg>Santo Domingo, Dominican Republic</p>
+<h1 id="name">Fidel Soto<span>.</span></h1>
+<p class="job">Senior Software Engineer</p>
+<p class="intro">I’ve been building software since 2012. I work with Python and C# on IoT systems and business applications. At B&amp;A Technologies, I designed an API that lets devices sync their data after a network outage.</p>
+<div class="actions"><a class="btn primary" href="Fidel-Soto-Resume-EN.pdf" download><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Download résumé</a><a class="btn" href="https://www.linkedin.com/in/fidelsoto/"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M3 2h18a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1M5 9v10h3V9zm1.5-4.9a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4M10 9v10h3v-5.2c0-3 3.2-3.1 3.2 0V19h3v-5.8c0-4.6-3.6-5.5-6.2-3V9z"/></svg>LinkedIn</a></div>
+</div>
+<img class="chip" src="assets/chip.svg" width="660" height="540" alt="">
+</section>
+<section id="experience" class="wrap block">
+<h2><span aria-hidden="true">01</span> Experience</h2>
+<article><div class="period">Jan 2025 – Present</div><div><h3>Overnight Studio</h3><p class="role">Founder &amp; technical director</p><ul><li>I lead software projects for studio clients, define the architecture with the team and contribute C++ code.</li><li>I provide technical consulting and mentor developers on performance optimization and reusable components.</li></ul></div></article>
+<article><div class="period">Jun 2024 – Jul 2025</div><div><h3>B&amp;A Technologies</h3><p class="role">Senior Software Developer</p><ul><li>I designed and built a Python API with FastAPI. I chose CouchDB so IoT devices could keep working offline and sync their data when connectivity returned.</li><li>I wrote the embedded software, integrated the devices with the API and deployed the backend.</li></ul></div></article>
+<article><div class="period">Jun 2019 – Nov 2023</div><div><h3>Metaconxept</h3><p class="role">Senior Software Developer</p><ul><li>I built and maintained business applications in C# and PHP for over four years.</li><li>I worked directly with clients to diagnose incidents, fix bugs and adapt applications to their workflows.</li></ul></div></article>
+<article><div class="period">Since 2012</div><div><h3>Independent developer</h3><p class="role">Software consultant</p><ul><li>I created GameCore, a modular framework for Unreal Engine. I also built mobile apps in C# and real-time synchronization systems for multiplayer environments.</li></ul></div></article>
+</section>
+<section id="demo" class="wrap block" hidden>
+<h2><span aria-hidden="true">02</span> IoT synchronization</h2>
+<div class="demo">
+<div><h3>What if the network goes down?</h3>
+<p>Disconnect the device and record a few readings. Reconnect to see the local queue drain as the server receives the readings.</p>
+<small>Browser simulation with sample data. No actual hardware or servers are connected.</small></div>
+<div class="sim">
+<div class="status"><strong id="state"></strong><button id="toggle"></button></div>
+<dl class="counts"><div><dt>Readings</dt><dd id="total">0</dd></div>
+<div><dt>Queued</dt><dd id="queue">0</dd></div>
+<div><dt>On server</dt><dd id="sent">0</dd></div></dl>
+<div class="actions"><button class="btn primary" id="read">Record reading</button><button id="reset">Reset</button></div>
+<p id="live" role="status" class="sr"></p>
+</div></div></section>
+<section id="skills" class="wrap block">
+<h2><span aria-hidden="true">03</span> Technical skills</h2><dl class="stack"><div><dt>Languages and backend</dt><dd>Python, FastAPI, C#, PHP, C++, JavaScript</dd></div><div><dt>Databases</dt><dd>CouchDB, SQL Server, MySQL, MongoDB</dd></div><div><dt>Infrastructure and quality</dt><dd>Docker, AWS, DigitalOcean, CI/CD, Git, unit testing</dd></div></dl></section>
+<section class="wrap block">
+<h2><span aria-hidden="true">04</span> Education and languages</h2>
+<div class="education"><h3>Utah State University</h3><p>Computer Science · Mathematics minor · 2005–2010</p><p>Bilingual in Spanish and English</p>
+<a href="https://www.wipo.int/edocs/mdocs/mdocs/es/wipo_ip_gua_24/wipo_ip_gua_24_1.pdf#page=3">Panelist on copyright and creative industries at an event organized by Guatemala’s Ministry of Economy and WIPO (2024). <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></section>
+</main>
+<footer id="contact" class="wrap block">
+<h2>Contact</h2><div class="end"><a href="mailto:fidelsoto@gmail.com">fidelsoto@gmail.com</a><div class="actions"><a class="btn" href="https://www.linkedin.com/in/fidelsoto/"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M3 2h18a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1M5 9v10h3V9zm1.5-4.9a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4M10 9v10h3v-5.2c0-3 3.2-3.1 3.2 0V19h3v-5.8c0-4.6-3.6-5.5-6.2-3V9z"/></svg>LinkedIn</a><a class="btn primary" href="Fidel-Soto-Resume-EN.pdf" download><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Download résumé</a><a class="btn" href="#top" aria-label="Back to top"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V3m-7 7 7-7 7 7"/></svg></a></div></div>
+</footer>
+</body></html>
